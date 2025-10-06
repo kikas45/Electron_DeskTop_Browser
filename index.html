@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Browser with Dialog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<webview id="webview" allowpopups></webview>
+
+  <div id="progressBar"></div>
+
+  <!-- Hamburger -->
+  <button id="hamburger">☰</button>
+
+  <!-- URL Dialog -->
+  <dialog id="urlDialog">
+    <div id="dialogContent">
+      <!-- Close button -->
+      <button id="closeBtn" class="closeBtn">✖</button>
+
+      <h4 class="dialogTitle">✅ Enter Website Address</h4>
+      <input id="urlInput" type="text" placeholder="https://example.com">
+
+      <div id="dialogButtons">
+        <button id="clearBtn">CLEAR</button>
+        <button id="saveBtn">SAVE</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Error overlay -->
+  <div id="errorScreen">
+    <h2>⚠ Page Load Failed</h2>
+    <p>Sorry, we couldn’t load the page.</p>
+    <p>This might be due to:</p>
+    <ul>
+      <li>No internet connection</li>
+      <li>The website is temporarily down</li>
+      <li>A typo in the web address</li>
+    </ul>
+    <button id="errorBtn">🔄 Retry</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
