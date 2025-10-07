@@ -3,82 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo Page - Moor Advice</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f8ff;
-      text-align: center;
-      padding: 50px;
-    }
-    h1 {
-      color: #0b3d91;
-    }
-    p {
-      font-size: 18px;
-      margin-top: 10px;
-    }
-    input[type="text"] {
-      width: 60%;
-      padding: 10px;
-      font-size: 16px;
-      border: 1px solid #0b3d91;
-      border-radius: 8px;
-      margin-top: 20px;
-    }
-    button {
-      padding: 10px 20px;
-      font-size: 16px;
-      margin-left: 10px;
-      background-color: #0b3d91;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #072b63;
-    }
-    iframe {
-      margin-top: 30px;
-      width: 80%;
-      height: 500px;
-      border: 2px solid #0b3d91;
-      border-radius: 10px;
-    }
-  </style>
+  <title>Mini Browser with Dialog</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Moor Advice Demo Page</h1>
-  <p>Enter a URL below and click "Load Site" to view it inside the frame.</p>
 
-  <div>
-    <input type="text" id="urlInput" placeholder="https://example.com" />
-    <button onclick="loadSite()">Load Site</button>
+<webview id="webview" allowpopups></webview>
+
+  <div id="progressBar"></div>
+
+  <!-- Hamburger -->
+  <button id="hamburger">☰</button>
+
+  <!-- URL Dialog -->
+  <dialog id="urlDialog">
+    <div id="dialogContent">
+      <!-- Close button -->
+      <button id="closeBtn" class="closeBtn">✖</button>
+
+      <h4 class="dialogTitle">✅ Enter Website Address</h4>
+      <input id="urlInput" type="text" placeholder="https://example.com">
+
+      <div id="dialogButtons">
+        <button id="clearBtn">CLEAR</button>
+        <button id="saveBtn">SAVE</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Error overlay -->
+  <div id="errorScreen">
+    <h2>⚠ Page Load Failed</h2>
+    <p>Sorry, we couldn’t load the page.</p>
+    <p>This might be due to:</p>
+    <ul>
+      <li>No internet connection</li>
+      <li>The website is temporarily down</li>
+      <li>A typo in the web address</li>
+    </ul>
+    <button id="errorBtn">🔄 Retry</button>
   </div>
 
-  <iframe id="siteFrame" src="https://example.com"></iframe>
-
-  <p>If the site loads inside the box above, embedding works 🎉</p>
-
-  <script>
-    function loadSite() {
-      const input = document.getElementById('urlInput').value.trim();
-      const iframe = document.getElementById('siteFrame');
-      
-      if (!input) {
-        alert('Please enter a URL.');
-        return;
-      }
-
-      // Add https:// if the user forgot it
-      let url = input;
-      if (!/^https?:\/\//i.test(url)) {
-        url = 'https://' + url;
-      }
-
-      iframe.src = url;
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
